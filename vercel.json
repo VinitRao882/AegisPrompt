@@ -1,0 +1,11 @@
+
+{
+  "version": 2,
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/demo-chat.html"
+    }
+  ]
+}
