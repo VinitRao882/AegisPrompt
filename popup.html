@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AegisPrompt Dashboard</title>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #09090b;
+      --bg-panel: #111116;
+      --bg-card: #181820;
+      --bg-hover: #22222c;
+      --border: #272733;
+      --border-strong: #363646;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --emerald-hover: #34d399;
+      --emerald-ink: #022c22;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a855f7;
+      --logo-bg: #083344;
+      --logo-border: #0e7490;
+      --switch-track: #272733;
+      --switch-thumb: #fafafa;
+      --chip-active-bg: #2e1a47;
+      --chip-active-fg: #e9d5ff;
+      --chip-active-bd: #6b21a8;
+      --chip-paused-bg: #382509;
+      --chip-paused-fg: #fcd34d;
+      --chip-paused-bd: #92400e;
+      --accent-btn-bg: #083344;
+      --accent-btn-bd: #0e7490;
+      --accent-btn-fg: #67e8f9;
+      --accent-btn-hover: #0e475c;
+      --badge-masked-bg: #063b2a;
+      --badge-masked-fg: #6ee7b7;
+      --badge-masked-bd: #047857;
+      --badge-blocked-bg: #3f111c;
+      --badge-blocked-fg: #fda4af;
+      --badge-blocked-bd: #881337;
+      --badge-override-bg: #382509;
+      --badge-override-fg: #fcd34d;
+      --badge-override-bd: #92400e;
+      --badge-safe-bg: #083344;
+      --badge-safe-fg: #67e8f9;
+      --badge-safe-bd: #155e75;
+      --status-ok: #6ee7b7;
+      --status-err: #fda4af;
+      --status-info: #67e8f9;
+      --stat-scan-bg: #082f3c;
+      --stat-scan-bd: #0e7490;
+      --stat-scan-val: #67e8f9;
+      --stat-scan-lbl: #a5f3fc;
+      --stat-mask-bg: #063123;
+      --stat-mask-bd: #047857;
+      --stat-mask-val: #6ee7b7;
+      --stat-mask-lbl: #a7f3d0;
+      --stat-block-bg: #360f19;
+      --stat-block-bd: #9f1239;
+      --stat-block-val: #fda4af;
+      --stat-block-lbl: #fecdd3;
+      --deepscan-bg: #181326;
+      --deepscan-bd: #3d2c63;
+      --deepscan-title: #ddd6fe;
+      --deepscan-field-bg: #100d1a;
+      --deepscan-field-bd: #4c3575;
+      --deepscan-btn-bg: #241c38;
+      --deepscan-btn-hover: #31264d;
+      --deepscan-btn-fg: #ede9fe;
+      --grade-emerald-bg: #063b2a;
+      --grade-emerald-bd: #059669;
+      --grade-emerald-fg: #6ee7b7;
+      --grade-cyan-bg: #083344;
+      --grade-cyan-bd: #0891b2;
+      --grade-cyan-fg: #67e8f9;
+      --grade-amber-bg: #382509;
+      --grade-amber-bd: #d97706;
+      --grade-amber-fg: #fcd34d;
+      --grade-orange-bg: #3f1d0b;
+      --grade-orange-bd: #ea580c;
+      --grade-orange-fg: #fdba74;
+      --grade-red-bg: #3f111c;
+      --grade-red-bd: #e11d48;
+      --grade-red-fg: #fda4af;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-ink: #ffffff;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --logo-bg: #ecfeff;
+      --logo-border: #a5f3fc;
+      --switch-track: #cbd5e1;
+      --switch-thumb: #ffffff;
+      --chip-active-bg: #f3e8ff;
+      --chip-active-fg: #6b21a8;
+      --chip-active-bd: #d8b4fe;
+      --chip-paused-bg: #fef3c7;
+      --chip-paused-fg: #92400e;
+      --chip-paused-bd: #fde68a;
+      --accent-btn-bg: #ecfeff;
+      --accent-btn-bd: #a5f3fc;
+      --accent-btn-fg: #0e7490;
+      --accent-btn-hover: #cffafe;
+      --badge-masked-bg: #d1fae5;
+      --badge-masked-fg: #065f46;
+      --badge-masked-bd: #6ee7b7;
+      --badge-blocked-bg: #ffe4e6;
+      --badge-blocked-fg: #9f1239;
+      --badge-blocked-bd: #fecdd3;
+      --badge-override-bg: #fef3c7;
+      --badge-override-fg: #92400e;
+      --badge-override-bd: #fde68a;
+      --badge-safe-bg: #cffafe;
+      --badge-safe-fg: #155e75;
+      --badge-safe-bd: #a5f3fc;
+      --status-ok: #047857;
+      --status-err: #be123c;
+      --status-info: #0e7490;
+      --stat-scan-bg: #ecfeff;
+      --stat-scan-bd: #67e8f9;
+      --stat-scan-val: #0e7490;
+      --stat-scan-lbl: #155e75;
+      --stat-mask-bg: #ecfdf5;
+      --stat-mask-bd: #6ee7b7;
+      --stat-mask-val: #047857;
+      --stat-mask-lbl: #065f46;
+      --stat-block-bg: #fff1f2;
+      --stat-block-bd: #fda4af;
+      --stat-block-val: #be123c;
+      --stat-block-lbl: #9f1239;
+      --deepscan-bg: #f5f3ff;
+      --deepscan-bd: #ddd6fe;
+      --deepscan-title: #5b21b6;
+      --deepscan-field-bg: #ffffff;
+      --deepscan-field-bd: #c4b5fd;
+      --deepscan-btn-bg: #ede9fe;
+      --deepscan-btn-hover: #ddd6fe;
+      --deepscan-btn-fg: #4c1d95;
+      --grade-emerald-bg: #d1fae5;
+      --grade-emerald-bd: #34d399;
+      --grade-emerald-fg: #065f46;
+      --grade-cyan-bg: #cffafe;
+      --grade-cyan-bd: #22d3ee;
+      --grade-cyan-fg: #155e75;
+      --grade-amber-bg: #fef3c7;
+      --grade-amber-bd: #fbbf24;
+      --grade-amber-fg: #92400e;
+      --grade-orange-bg: #ffedd5;
+      --grade-orange-bd: #fb923c;
+      --grade-orange-fg: #9a3412;
+      --grade-red-bg: #ffe4e6;
+      --grade-red-bd: #fb7185;
+      --grade-red-fg: #9f1239;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: transparent;
+    }
+
+    body {
+      width: 372px;
+      margin: 0;
+      padding: 8px;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .ap-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .ap-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .ap-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--logo-bg);
+      border: 1px solid var(--logo-border);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .ap-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .ap-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 1px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--status-ok);
+    }
+
+    .ap-status-pill[data-enabled="false"] {
+      color: var(--status-err);
+    }
+
+    .ap-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--emerald);
+    }
+
+    .ap-status-pill[data-enabled="false"] .ap-status-dot {
+      background-color: var(--rose);
+    }
+
+    .ap-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ap-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 24px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ap-theme-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .ap-theme-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* Accessible Switch Control */
+    .ap-switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ap-switch-text {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ap-switch {
+      appearance: none;
+      position: relative;
+      width: 36px;
+      height: 20px;
+      margin: 0;
+      border-radius: 999px;
+      background-color: var(--switch-track);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ap-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--switch-thumb);
+      transition: transform 0.16s ease;
+    }
+
+    .ap-switch:checked {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .ap-switch:checked::after {
+      transform: translateX(16px);
+    }
+
+    .ap-switch-sm {
+      width: 32px;
+      height: 18px;
+    }
+
+    .ap-switch-sm::after {
+      width: 12px;
+      height: 12px;
+    }
+
+    .ap-switch-sm:checked {
+      background-color: var(--violet);
+      border-color: var(--violet);
+    }
+
+    .ap-switch-sm:checked::after {
+      transform: translateX(14px);
+    }
+
+    .ap-switch:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* 3 Live Counters */
+    .ap-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ap-stat-card {
+      padding: 6px 9px;
+      border-radius: 12px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .ap-stat-scanned {
+      background-color: var(--stat-scan-bg);
+      border-color: var(--stat-scan-bd);
+    }
+    .ap-stat-masked {
+      background-color: var(--stat-mask-bg);
+      border-color: var(--stat-mask-bd);
+    }
+    .ap-stat-blocked {
+      background-color: var(--stat-block-bg);
+      border-color: var(--stat-block-bd);
+    }
+
+    .ap-stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .ap-stat-scanned .ap-stat-value { color: var(--stat-scan-val); }
+    .ap-stat-masked .ap-stat-value { color: var(--stat-mask-val); }
+    .ap-stat-blocked .ap-stat-value { color: var(--stat-block-val); }
+
+    .ap-stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ap-stat-scanned .ap-stat-label { color: var(--stat-scan-lbl); }
+    .ap-stat-masked .ap-stat-label { color: var(--stat-mask-lbl); }
+    .ap-stat-blocked .ap-stat-label { color: var(--stat-block-lbl); }
+
+    /* Security Posture Grade Bar */
+    .ap-posture-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .ap-posture-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .ap-posture-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .ap-posture-summary {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ap-posture-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .ap-posture-badge[data-tone="emerald"] {
+      background-color: var(--grade-emerald-bg);
+      border-color: var(--grade-emerald-bd);
+      color: var(--grade-emerald-fg);
+    }
+    .ap-posture-badge[data-tone="cyan"] {
+      background-color: var(--grade-cyan-bg);
+      border-color: var(--grade-cyan-bd);
+      color: var(--grade-cyan-fg);
+    }
+    .ap-posture-badge[data-tone="amber"] {
+      background-color: var(--grade-amber-bg);
+      border-color: var(--grade-amber-bd);
+      color: var(--grade-amber-fg);
+    }
+    .ap-posture-badge[data-tone="orange"] {
+      background-color: var(--grade-orange-bg);
+      border-color: var(--grade-orange-bd);
+      color: var(--grade-orange-fg);
+    }
+    .ap-posture-badge[data-tone="red"] {
+      background-color: var(--grade-red-bg);
+      border-color: var(--grade-red-bd);
+      color: var(--grade-red-fg);
+    }
+
+    /* Section Cards */
+    .ap-card {
+      padding: 8px 10px;
+      border-radius: 14px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .ap-card-deepscan {
+      background-color: var(--deepscan-bg);
+      border-color: var(--deepscan-bd);
+    }
+
+    .ap-card-deepscan .ap-section-title {
+      color: var(--deepscan-title);
+    }
+
+    .ap-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .ap-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ap-section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ap-section-title {
+      margin: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .ap-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .ap-chip[data-state="active"] {
+      background-color: var(--chip-active-bg);
+      color: var(--chip-active-fg);
+      border-color: var(--chip-active-bd);
+    }
+
+    .ap-chip[data-state="paused"],
+    .ap-chip[data-state="checking"] {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .ap-chip[data-state="warn"] {
+      background-color: var(--chip-paused-bg);
+      color: var(--chip-paused-fg);
+      border-color: var(--chip-paused-bd);
+    }
+
+    .ap-chip[data-state="error"] {
+      background-color: var(--badge-blocked-bg);
+      color: var(--badge-blocked-fg);
+      border-color: var(--badge-blocked-bd);
+    }
+
+    .ap-ollama-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background-color: var(--deepscan-field-bg);
+      border: 1px solid var(--deepscan-field-bd);
+    }
+
+    .ap-ollama-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: var(--text-dim);
+    }
+
+    .ap-ollama-status[data-status="ready"] .ap-ollama-dot {
+      background-color: var(--emerald);
+    }
+
+    .ap-ollama-status[data-status="warn"] .ap-ollama-dot {
+      background-color: var(--amber);
+    }
+
+    .ap-ollama-status[data-status="error"] .ap-ollama-dot {
+      background-color: var(--rose);
+    }
+
+    .ap-ollama-status[data-status="checking"] .ap-ollama-dot {
+      background-color: var(--cyan);
+    }
+
+    .ap-ollama-status-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ap-ollama-status[data-status="ready"] .ap-ollama-status-text {
+      color: var(--status-ok);
+    }
+
+    .ap-ollama-status[data-status="warn"] .ap-ollama-status-text {
+      color: var(--chip-paused-fg);
+    }
+
+    .ap-ollama-status[data-status="error"] .ap-ollama-status-text {
+      color: var(--status-err);
+    }
+
+    .ap-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ap-btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .ap-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .ap-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .ap-btn-sm {
+      height: 22px;
+      padding: 0 8px;
+      font-size: 10.5px;
+      border-radius: 7px;
+    }
+
+    /* Audit Log */
+    .ap-audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 2px;
+    }
+
+    .ap-audit-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .ap-audit-list::-webkit-scrollbar-thumb {
+      background-color: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .ap-audit-empty {
+      padding: 12px 10px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 11px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .ap-audit-item {
+      padding: 6px 8px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ap-audit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ap-audit-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .ap-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ap-badge-MASKED {
+      background-color: var(--badge-masked-bg);
+      color: var(--badge-masked-fg);
+      border: 1px solid var(--badge-masked-bd);
+    }
+
+    .ap-badge-BLOCKED {
+      background-color: var(--badge-blocked-bg);
+      color: var(--badge-blocked-fg);
+      border: 1px solid var(--badge-blocked-bd);
+    }
+
+    .ap-badge-OVERRIDE {
+      background-color: var(--badge-override-bg);
+      color: var(--badge-override-fg);
+      border: 1px solid var(--badge-override-bd);
+    }
+
+    .ap-badge-SAFE {
+      background-color: var(--badge-safe-bg);
+      color: var(--badge-safe-fg);
+      border: 1px solid var(--badge-safe-bd);
+    }
+
+    .ap-engine-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background-color: var(--bg-hover);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .ap-engine-tag[data-engine="AI Deep Scan"],
+    .ap-engine-tag[data-engine="Local AI (Ollama)"] {
+      background-color: var(--chip-active-bg);
+      color: var(--chip-active-fg);
+    }
+
+    .ap-engine-tag[data-engine="Local AI (Error)"],
+    .ap-engine-tag[data-engine="AI Deep Scan (No Key)"],
+    .ap-engine-tag[data-engine="AI Deep Scan (Error)"] {
+      background-color: var(--badge-override-bg);
+      color: var(--badge-override-fg);
+    }
+
+    .ap-audit-meta {
+      font-size: 9.5px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ap-audit-threats {
+      font-size: 10.5px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .ap-audit-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <header class="ap-header">
+    <div class="ap-brand">
+      <span class="ap-logo" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <div>
+        <h1 class="ap-title">AegisPrompt</h1>
+        <div id="shieldStatusPill" class="ap-status-pill" data-enabled="true">
+          <span class="ap-status-dot" aria-hidden="true"></span>
+          <span id="shieldStatusText">SHIELD ACTIVE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ap-header-actions">
+      <button type="button" id="themeToggleBtn" class="ap-theme-btn" title="Switch Light / Dark mode" aria-label="Switch color theme" aria-pressed="false"></button>
+      <label class="ap-switch-label" for="shieldToggle">
+        <span id="toggleStateLabel" class="ap-switch-text">ON</span>
+        <input type="checkbox" role="switch" id="shieldToggle" class="ap-switch" checked aria-label="Toggle AegisPrompt master protection">
+      </label>
+    </div>
+  </header>
+
+  <section class="ap-stats-grid" aria-label="Protection Metrics">
+    <div class="ap-stat-card ap-stat-scanned">
+      <span id="statScanned" class="ap-stat-value">0</span>
+      <span class="ap-stat-label">Scanned</span>
+    </div>
+    <div class="ap-stat-card ap-stat-masked">
+      <span id="statMasked" class="ap-stat-value">0</span>
+      <span class="ap-stat-label">Secrets Masked</span>
+    </div>
+    <div class="ap-stat-card ap-stat-blocked">
+      <span id="statBlocked" class="ap-stat-value">0</span>
+      <span class="ap-stat-label">Attacks Blocked</span>
+    </div>
+  </section>
+
+  <section class="ap-posture-bar" aria-label="Session Security Posture">
+    <div class="ap-posture-info">
+      <span class="ap-posture-label">Security Posture</span>
+      <span id="postureSummary" class="ap-posture-summary">Ready — No leaks detected</span>
+    </div>
+    <div id="postureGradeBadge" class="ap-posture-badge" data-tone="emerald" aria-label="Security Posture Grade A+">A+</div>
+  </section>
+
+  <section class="ap-card ap-card-deepscan" aria-labelledby="deepScanHeading">
+    <div class="ap-section-head">
+      <div class="ap-section-head-left">
+        <h2 id="deepScanHeading" class="ap-section-title">Deep AI Scan</h2>
+        <span id="deepScanChip" class="ap-chip" data-state="checking">Checking...</span>
+      </div>
+      <label class="ap-switch-label" for="deepScanToggle">
+        <span id="deepScanToggleLabel" class="ap-switch-text">ON</span>
+        <input type="checkbox" role="switch" id="deepScanToggle" class="ap-switch ap-switch-sm" checked aria-label="Toggle Layer 2 Deep AI Scan">
+      </label>
+    </div>
+
+    <div id="ollamaStatusRow" class="ap-ollama-status" data-status="checking" role="status" aria-live="polite">
+      <span class="ap-ollama-dot" aria-hidden="true"></span>
+      <span id="ollamaStatusText" class="ap-ollama-status-text">Checking local Ollama (127.0.0.1:11434)...</span>
+    </div>
+  </section>
+
+  <section class="ap-card" aria-labelledby="auditHeading">
+    <div class="ap-section-head">
+      <h2 id="auditHeading" class="ap-section-title">Audit Log</h2>
+      <button type="button" id="clearLogsBtn" class="ap-btn ap-btn-sm">Clear</button>
+    </div>
+    <ul id="auditList" class="ap-audit-list" aria-live="polite"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
